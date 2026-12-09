@@ -1,33 +1,83 @@
 # Ovarian Cancer Drug Sensitivity Analysis
 
 ## Overview
-This project explores drug-response patterns in ovarian cancer cell lines using pharmacogenomic data from the Genomics of Drug Sensitivity in Cancer (GDSC) database.
-The aim is to investigate drug sensitivity across ovarian cancer cell lines and eventually explore whether molecular characteristics can help explain differences in drug response.
+
+This project focuses on studying drug sensitivity in ovarian cancer cell lines using pharmacogenomic and gene-expression data. The analysis uses data from the Genomics of Drug Sensitivity in Cancer (GDSC2) database and RNA-sequencing data from Cell Model Passports.
+
+The main focus is to explore differences in Docetaxel response across ovarian cancer cell lines and investigate whether gene-expression patterns are associated with these differences.
 
 ## Objectives
-- Explore ovarian cancer drug-response data.
-- Identify variation in drug sensitivity across cell lines.
-- Analyze drug response using LN_IC50 and Area Under the Curve (AUC).
-- Investigate potential relationships between molecular features and drug sensitivity.
-- Develop reproducible data-analysis workflows using R.
+
+- Explore drug-response patterns in ovarian cancer cell lines.
+- Study differences in Docetaxel sensitivity using LN_IC50 and AUC values.
+- Process and analyze gene-expression data.
+- Explore the relationship between gene expression and drug response.
+- Apply machine-learning models to the expression data.
+- Identify genes selected by Lasso regression.
 
 ## Dataset
+
 **Source:** Genomics of Drug Sensitivity in Cancer (GDSC2)
 
-Dataset currently used:
-- GDSC2 fitted dose-response dataset
+Original dataset:
 - 41,957 records
 - 19 variables
 
 Ovarian cancer subset:
 - 1,461 drug-response records
 - 34 unique cell lines
-- 48 unique drugs
+- 34 unique drugs
+
+For this project, Docetaxel was selected for further analysis.
+
+Gene-expression data was collected from Cell Model Passports for the same 34 cell lines.
+
+## Analysis
+
+The work carried out so far includes:
+
+- Filtering ovarian cancer cell lines from the GDSC2 dataset.
+- Extracting Docetaxel response data.
+- Downloading and processing RNA-sequencing data.
+- Converting expression values using log2(TPM + 1).
+- Selecting variable genes for further analysis.
+- Building Ridge, Elastic Net and Lasso regression models.
+- Evaluating the models using nested Leave-One-Out Cross-Validation.
+- Comparing model performance with a baseline.
+- Identifying and annotating genes selected by Lasso regression.
+
+## Preliminary Results
+
+Three approaches were compared:
+
+| Model | RMSE | MAE |
+|---|---:|---:|
+| Baseline | 1.4801 | 1.2441 |
+| 33,229 genes | 1.6344 | 1.3803 |
+| 500 genes | 1.5490 | 1.3099 |
+
+The baseline performed better than both machine-learning models. This suggests that the current dataset and approach are not sufficient for reliable prediction of Docetaxel response.
+
+Lasso regression selected 24 genes in the inspected cross-validation fold. The top 10 were annotated using Ensembl BioMart.
 
 ## Tools & Technologies
-- R
-- RStudio
+
+- R and RStudio
 - dplyr
-- readr
-- Data visualization
-- Pharmacogenomic data
+- glmnet
+- biomaRt
+- GDSC2
+- Cell Model Passports
+- Ensembl BioMart
+- Data analysis and visualization
+
+## Limitations
+
+The analysis currently includes only 34 ovarian cancer cell lines, which limits the amount of data available for machine learning. The selected genes are preliminary findings and need further investigation.
+
+## Future Work
+
+- Study the biological functions of the selected genes.
+- Check whether the same genes are selected across different cross-validation folds.
+- Explore other feature-selection methods.
+- Investigate whether additional datasets can improve the analysis.
