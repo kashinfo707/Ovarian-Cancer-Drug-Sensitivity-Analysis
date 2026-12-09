@@ -1,0 +1,4 @@
+"Model","RMSE","MAE"
+"Baseline",1.480146,1.244147
+"Ridge/Elastic Net/Lasso - 33,229 genes",1.634395,1.380339
+"Ridge/Elastic Net/Lasso - 500 genes",1.548952,1.309869
