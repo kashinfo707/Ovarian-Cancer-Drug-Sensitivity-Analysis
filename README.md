@@ -59,6 +59,15 @@ Three approaches were compared:
 The baseline performed better than both machine-learning models. This suggests that the current dataset and approach are not sufficient for reliable prediction of Docetaxel response.
 
 Lasso regression selected 24 genes in the inspected cross-validation fold. The top 10 were annotated using Ensembl BioMart.
+## Model Performance Plots
+
+### All 33,229 Genes
+
+![Actual vs Predicted - All Genes](results/figures/actual_vs_predicted_all_genes.png)
+
+### Top 500 Genes
+
+![Actual vs Predicted - Top 500 Genes](results/figures/actual_vs_predicted_500_genes.png)
 
 ## Tools & Technologies
 
@@ -74,16 +83,6 @@ Lasso regression selected 24 genes in the inspected cross-validation fold. The t
 ## Limitations
 
 The analysis currently includes only 34 ovarian cancer cell lines, which limits the amount of data available for machine learning. The selected genes are preliminary findings and need further investigation.
-
-## Model Performance Plots
-
-### All 33,229 Genes
-
-![Actual vs Predicted - All Genes](results/figures/actual_vs_predicted_all_genes.png)
-
-### Top 500 Genes
-
-![Actual vs Predicted - Top 500 Genes](results/figures/actual_vs_predicted_500_genes.png)
 
 ## Future Work
 
