@@ -77,6 +77,7 @@ Lasso regression selected 24 genes in the inspected cross-validation fold. The t
 ### Interpretation
 
 FBN2 showed higher mean expression in the sensitive group (2.16) than in the less-sensitive group (0.99), whereas CFI showed higher mean expression in the less-sensitive group (2.21) than in the sensitive group (1.04).
+
 The Spearman correlation with LN_IC50 was negative for FBN2 and positive for CFI. Both correlations remained significant after BH adjustment among the 10 genes tested. However, these findings are exploratory and are based on only 34 cell lines; therefore, they should not be considered validated biomarkers.
 
 ## Tools & Technologies
