@@ -72,7 +72,7 @@ Lasso regression selected 24 genes in the inspected cross-validation fold. The t
 
 ### Exploratory Gene Expression Analysis
 
-![FBN2 and CFI Expression Comparison](results/figures/FBN2_CFI_group_comparison.png)
+![FBN2 and CFI Expression Comparison](./results/figures/FBN2_CFI_group_comparison.png)
 
 ## Tools & Technologies
 
