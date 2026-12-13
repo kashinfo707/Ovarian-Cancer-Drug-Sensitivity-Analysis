@@ -59,6 +59,7 @@ Three approaches were compared:
 The baseline performed better than both machine-learning models. This suggests that the current dataset and approach are not sufficient for reliable prediction of Docetaxel response.
 
 Lasso regression selected 24 genes in the inspected cross-validation fold. The top 10 were annotated using Ensembl BioMart.
+
 ## Model Performance Plots
 
 ### All 33,229 Genes
@@ -68,6 +69,11 @@ Lasso regression selected 24 genes in the inspected cross-validation fold. The t
 ### Top 500 Genes
 
 ![Actual vs Predicted - Top 500 Genes](results/figures/results/figures/actual_vs_predicted_500_genes.png)
+
+### Exploratory Gene Expression Analysis
+
+![FBN2 and CFI Expression Comparison](results/figures/FBN2_CFI_group_comparison.png)
+
 ## Tools & Technologies
 
 - R and RStudio
