@@ -166,17 +166,17 @@ The following CSV files contain the numerical results generated during the analy
 - [Sensitive vs less-sensitive gene-expression comparison](results/tables/sensitive_vs_resistant_gene_expression.csv)
 - [Lasso-selected genes from the inspected fold](results/tables/lasso_selected_genes_last_fold.csv)
 
-#### Interpretation
+## Interpretation
 
 The analysis explored whether gene-expression patterns could help explain differences in Docetaxel response among ovarian cancer cell lines.
 
-## Model Performance
+### Model Performance
 
 Neither the all-gene model nor the top-500-gene model outperformed the baseline model. This indicates that the gene-expression features and modelling approach used in this study did not provide reliable predictive improvement.
 
 The predictions also showed a tendency to cluster around the mean LN_IC50 value, suggesting that the models had difficulty capturing the variation in drug response between individual cell lines.
 
-## Gene Expression Associations
+### Gene Expression Associations
 
 Two genes, FBN2 and CFI, showed significant associations with Docetaxel response after Benjamini-Hochberg adjustment among the ten selected genes.
 
@@ -185,7 +185,7 @@ Two genes, FBN2 and CFI, showed significant associations with Docetaxel response
 
 These patterns were also observed in the comparison between the ten most-sensitive and ten least-sensitive cell lines. FBN2 showed higher mean expression in the sensitive group, whereas CFI showed higher mean expression in the less-sensitive group.
 
-## Reliability and Biological Significance
+### Reliability and Biological Significance
 
 Both genes retained the same direction of correlation during leave-one-out sensitivity analysis, indicating that their observed associations were not entirely dependent on a single cell line.
 
@@ -195,7 +195,7 @@ The observed associations do not establish whether either gene has a direct role
 
 Overall, FBN2 and CFI represent exploratory candidates for further investigation, rather than validated biomarkers or established predictors of Docetaxel sensitivity.
 
-### Repository Structure
+## Repository Structure
 
 ```text
 Ovarian-Cancer-Drug-Sensitivity-Analysis/
