@@ -166,7 +166,7 @@ The following CSV files contain the numerical results generated during the analy
 - [Sensitive vs less-sensitive gene-expression comparison](results/tables/sensitive_vs_resistant_gene_expression.csv)
 - [Lasso-selected genes from the inspected fold](results/tables/lasso_selected_genes_last_fold.csv)
 
-### ## Interpretation
+#### Interpretation
 
 The analysis explored whether gene-expression patterns could help explain differences in Docetaxel response among ovarian cancer cell lines.
 
@@ -185,7 +185,7 @@ Two genes, FBN2 and CFI, showed significant associations with Docetaxel response
 
 These patterns were also observed in the comparison between the ten most-sensitive and ten least-sensitive cell lines. FBN2 showed higher mean expression in the sensitive group, whereas CFI showed higher mean expression in the less-sensitive group.
 
-### Reliability and Biological Significance
+## Reliability and Biological Significance
 
 Both genes retained the same direction of correlation during leave-one-out sensitivity analysis, indicating that their observed associations were not entirely dependent on a single cell line.
 
