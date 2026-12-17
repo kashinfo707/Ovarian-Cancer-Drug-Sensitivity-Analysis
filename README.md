@@ -134,11 +134,10 @@ These group-level differences were consistent with the direction of the Spearman
 
 ### All 33,229 Genes
 
-[Actual vs Predicted - All Genes](results/figures/results/figures/actual_vs_predicted_all_genes.png)
-
+![Actual vs Predicted - All Genes](results/figures/results/figures/actual_vs_predicted_all_genes.png)
 ### Top 500 Genes
 
-[Actual vs Predicted - Top 500 Genes](results/figures/results/figures/actual_vs_predicted_500_genes.png)
+![Actual vs Predicted - Top 500 Genes](results/figures/results/figures/actual_vs_predicted_500_genes.png)
 
 ## Exploratory Gene Expression Analysis
 
