@@ -166,15 +166,36 @@ The following CSV files contain the numerical results generated during the analy
 - [Sensitive vs less-sensitive gene-expression comparison](results/tables/sensitive_vs_resistant_gene_expression.csv)
 - [Lasso-selected genes from the inspected fold](results/tables/lasso_selected_genes_last_fold.csv)
 
-### Interpretation
+### ## Interpretation
 
-FBN2 showed higher mean expression in the sensitive group than in the less-sensitive group, whereas CFI showed the opposite pattern.
+The analysis explored whether gene-expression patterns could help explain differences in Docetaxel response among ovarian cancer cell lines.
 
-The negative correlation for FBN2 and positive correlation for CFI were consistent with the group-level expression differences. Both correlations remained significant after BH adjustment among the 10 genes tested.
+## Model Performance
 
-However, these findings are exploratory and are based on only 34 cell lines. They do not establish causation or validate either gene as a biomarker of Docetaxel response.
+Neither the all-gene model nor the top-500-gene model outperformed the baseline model. This indicates that the gene-expression features and modelling approach used in this study did not provide reliable predictive improvement.
 
-## Repository Structure
+The predictions also showed a tendency to cluster around the mean LN_IC50 value, suggesting that the models had difficulty capturing the variation in drug response between individual cell lines.
+
+## Gene Expression Associations
+
+Two genes, FBN2 and CFI, showed significant associations with Docetaxel response after Benjamini-Hochberg adjustment among the ten selected genes.
+
+- **FBN2:** Higher expression was associated with lower LN_IC50 values. Since lower LN_IC50 indicates greater drug sensitivity, this suggests that cell lines with higher FBN2 expression tended to be more sensitive to Docetaxel.
+- **CFI:** Higher expression was associated with higher LN_IC50 values, suggesting a tendency towards lower Docetaxel sensitivity.
+
+These patterns were also observed in the comparison between the ten most-sensitive and ten least-sensitive cell lines. FBN2 showed higher mean expression in the sensitive group, whereas CFI showed higher mean expression in the less-sensitive group.
+
+### Reliability and Biological Significance
+
+Both genes retained the same direction of correlation during leave-one-out sensitivity analysis, indicating that their observed associations were not entirely dependent on a single cell line.
+
+However, these findings should be interpreted cautiously. The analysis involved only 34 ovarian cancer cell lines, and the genes were selected and investigated using the same dataset. This introduces the possibility of selection bias.
+
+The observed associations do not establish whether either gene has a direct role in Docetaxel response. Further investigation of their biological functions and validation using independent datasets would be necessary.
+
+Overall, FBN2 and CFI represent exploratory candidates for further investigation, rather than validated biomarkers or established predictors of Docetaxel sensitivity.
+
+### Repository Structure
 
 ```text
 Ovarian-Cancer-Drug-Sensitivity-Analysis/
