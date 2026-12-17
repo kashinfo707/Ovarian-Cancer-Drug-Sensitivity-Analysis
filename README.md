@@ -174,6 +174,35 @@ The negative correlation for FBN2 and positive correlation for CFI were consiste
 
 However, these findings are exploratory and are based on only 34 cell lines. They do not establish causation or validate either gene as a biomarker of Docetaxel response.
 
+## Repository Structure
+
+```text
+Ovarian-Cancer-Drug-Sensitivity-Analysis/
+│
+├── README.md
+│
+└── results/
+    │
+    ├── figures/
+    │   └── results/
+    │       └── figures/
+    │           ├── actual_vs_predicted_all_genes.png
+    │           ├── actual_vs_predicted_500_genes.png
+    │           ├── FBN2_expression_vs_docetaxel.png
+    │           ├── CFI_expression_vs_docetaxel.png
+    │           └── FBN2_CFI_group_comparison.png
+    │
+    └── tables/
+        ├── gene_response_correlations.csv
+        ├── gene_sensitivity_analysis.csv
+        ├── lasso_selected_genes_last_fold.csv
+        ├── model_comparison.csv
+        ├── nested_loocv_predictions.csv
+        ├── nested_loocv_predictions_500_genes.csv
+        ├── sensitive_vs_resistant_gene_expression.csv
+        └── top10_lasso_annotated_genes.csv
+
+
 ## Tools & Technologies
 
 - R and RStudio
