@@ -243,8 +243,6 @@ Ovarian-Cancer-Drug-Sensitivity-Analysis/
 - Gene-expression associations were investigated using the same small dataset used for feature selection, so selection bias is possible.
 - The observed correlations do not establish causal relationships or confirm drug-response biomarkers.
 
-## Future Work
-
 - Investigate the biological functions of the selected genes.
 - Check gene-selection consistency across different cross-validation folds.
 - Explore additional feature-selection methods.
