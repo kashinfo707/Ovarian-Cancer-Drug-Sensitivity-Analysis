@@ -153,6 +153,19 @@ These group-level differences were consistent with the direction of the Spearman
 
 ![CFI Expression vs Docetaxel](results/figures/results/figures/CFI_expression_vs_docetaxel.png)
 
+###### Result Tables
+
+The following CSV files contain the numerical results generated during the analysis:
+
+- [Model performance comparison](results/tables/model_comparison.csv)
+- [Nested LOOCV predictions – all genes](results/tables/nested_loocv_predictions.csv)
+- [Nested LOOCV predictions – top 500 genes](results/tables/nested_loocv_predictions_500_genes.csv)
+- [Top 10 annotated Lasso-selected genes](results/tables/top10_lasso_annotated_genes.csv)
+- [Gene-expression correlation results](results/tables/gene_response_correlations.csv)
+- [Leave-one-out sensitivity analysis](results/tables/gene_sensitivity_analysis.csv)
+- [Sensitive vs less-sensitive gene-expression comparison](results/tables/sensitive_vs_resistant_gene_expression.csv)
+- [Lasso-selected genes from the inspected fold](results/tables/lasso_selected_genes_last_fold.csv)
+
 ### Interpretation
 
 FBN2 showed higher mean expression in the sensitive group than in the less-sensitive group, whereas CFI showed the opposite pattern.
