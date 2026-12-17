@@ -145,6 +145,14 @@ These group-level differences were consistent with the direction of the Spearman
 
 ![FBN2 and CFI Expression Comparison](results/figures/results/figures/FBN2_CFI_group_comparison.png)
 
+### FBN2 Expression vs Docetaxel Response
+
+![FBN2 Expression vs Docetaxel](results/figures/results/figures/FBN2_expression_vs_docetaxel.png)
+
+### CFI Expression vs Docetaxel Response
+
+![CFI Expression vs Docetaxel](results/figures/results/figures/CFI_expression_vs_docetaxel.png)
+
 ### Interpretation
 
 FBN2 showed higher mean expression in the sensitive group than in the less-sensitive group, whereas CFI showed the opposite pattern.
