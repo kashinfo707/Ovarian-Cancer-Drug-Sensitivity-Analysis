@@ -13,28 +13,28 @@ The main focus is to explore differences in Docetaxel response across ovarian ca
 - Process and analyze gene-expression data.
 - Explore the relationship between gene expression and drug response.
 - Apply machine-learning models to the expression data.
-- Identify genes selected by Lasso regression.
+- Identify and investigate genes selected by Lasso regression.
 
 ## Dataset
 
 **Source:** Genomics of Drug Sensitivity in Cancer (GDSC2)
 
-Original dataset:
+**Original dataset:**
 - 41,957 records
 - 19 variables
 
-Ovarian cancer subset:
+**Ovarian cancer subset:**
 - 1,461 drug-response records
 - 34 unique cell lines
 - 34 unique drugs
 
-For this project, Docetaxel was selected for further analysis.
+Docetaxel was selected for further analysis because it had available response records for the ovarian cancer cell lines.
 
 Gene-expression data was collected from Cell Model Passports for the same 34 cell lines.
 
-## Analysis
+## Analysis Workflow
 
-The work carried out so far includes:
+The analysis includes:
 
 - Filtering ovarian cancer cell lines from the GDSC2 dataset.
 - Extracting Docetaxel response data.
@@ -42,43 +42,117 @@ The work carried out so far includes:
 - Converting expression values using log2(TPM + 1).
 - Selecting variable genes for further analysis.
 - Building Ridge, Elastic Net and Lasso regression models.
-- Evaluating the models using nested Leave-One-Out Cross-Validation.
+- Evaluating models using nested Leave-One-Out Cross-Validation.
 - Comparing model performance with a baseline.
 - Identifying and annotating genes selected by Lasso regression.
+- Performing gene-expression correlation analysis.
+- Investigating the consistency of selected gene associations using leave-one-out sensitivity analysis.
 
-## Preliminary Results
+## Results
 
-Three approaches were compared:
+### 1. Model Performance Comparison
+
+Three approaches were evaluated using RMSE and MAE.
 
 | Model | RMSE | MAE |
 |---|---:|---:|
 | Baseline | 1.4801 | 1.2441 |
-| 33,229 genes | 1.6344 | 1.3803 |
-| 500 genes | 1.5490 | 1.3099 |
+| All 33,229 genes | 1.6344 | 1.3803 |
+| Top 500 genes | 1.5490 | 1.3099 |
 
-The baseline performed better than both machine-learning models. This suggests that the current dataset and approach are not sufficient for reliable prediction of Docetaxel response.
+The baseline model performed better than both machine-learning approaches. Although feature selection improved performance compared with the all-gene model, neither model outperformed the baseline.
 
-Lasso regression selected 24 genes in the inspected cross-validation fold. The top 10 were annotated using Ensembl BioMart.
+These results indicate that the current dataset and modelling approach were insufficient for reliable prediction of Docetaxel response.
+
+### 2. Model Evaluation
+
+Residual analysis was performed to examine the differences between actual and predicted LN_IC50 values.
+
+The models showed considerable prediction errors, with predictions tending to cluster around the mean response rather than capturing the full variation between cell lines.
+
+This suggests that the models had limited ability to distinguish between cell lines with different levels of Docetaxel sensitivity.
+
+### 3. Lasso Feature Selection
+
+Lasso regression selected 24 non-zero genes in the inspected cross-validation fold. The top 10 genes were identified based on the absolute values of their coefficients and annotated using Ensembl BioMart.
+
+Some of the selected genes included:
+
+- CHI3L1
+- SNORA50C
+- LINC00958
+- CFI
+- LYPD1
+- FBN2
+- QPCT
+- INA
+- LINC02432
+- MT2P1
+
+These genes were selected from an individual cross-validation fold and should be considered exploratory candidates rather than consistently selected biomarkers.
+
+### 4. Gene Expression and Docetaxel Response
+
+Spearman correlation analysis was performed between the expression of the 10 selected genes and LN_IC50 values.
+
+Two genes showed significant associations after Benjamini-Hochberg (BH) adjustment:
+
+| Gene | Spearman correlation (ρ) | Adjusted p-value | Association |
+|---|---:|---:|---|
+| FBN2 | -0.513 | 0.0193 | Negative |
+| CFI | +0.478 | 0.0210 | Positive |
+
+FBN2 showed a negative association with LN_IC50, whereas CFI showed a positive association.
+
+### 5. Leave-One-Out Sensitivity Analysis
+
+A sensitivity analysis was performed by recalculating the Spearman correlations after excluding one cell line at a time.
+
+| Gene | Minimum correlation | Maximum correlation |
+|---|---:|---:|
+| FBN2 | -0.572 | -0.467 |
+| CFI | +0.456 | +0.598 |
+
+Both genes retained the same direction of association across all leave-one-out analyses.
+
+This suggests that the observed correlations were not driven entirely by any single cell line.
+
+### 6. Sensitive vs Less-Sensitive Cell Lines
+
+The 10 most-sensitive and 10 least-sensitive cell lines were compared based on their mean gene-expression values.
+
+| Gene | Sensitive group mean | Less-sensitive group mean |
+|---|---:|---:|
+| FBN2 | 2.156 | 0.991 |
+| CFI | 1.043 | 2.214 |
+
+FBN2 showed higher mean expression in the sensitive group, whereas CFI showed higher mean expression in the less-sensitive group.
+
+These group-level differences were consistent with the direction of the Spearman correlations.
 
 ## Model Performance Plots
 
 ### All 33,229 Genes
 
-![Actual vs Predicted - All Genes](results/figures/results/figures/actual_vs_predicted_all_genes.png)
+[Actual vs Predicted - All Genes](results/figures/results/figures/actual_vs_predicted_all_genes.png)
 
 ### Top 500 Genes
 
-![Actual vs Predicted - Top 500 Genes](results/figures/results/figures/actual_vs_predicted_500_genes.png)
+[Actual vs Predicted - Top 500 Genes](results/figures/results/figures/actual_vs_predicted_500_genes.png)
 
-### Exploratory Gene Expression Analysis
+## Exploratory Gene Expression Analysis
+
+### FBN2 and CFI Expression Comparison
 
 ![FBN2 and CFI Expression Comparison](results/figures/results/figures/FBN2_CFI_group_comparison.png)
 
 ### Interpretation
 
-FBN2 showed higher mean expression in the sensitive group (2.16) than in the less-sensitive group (0.99), whereas CFI showed higher mean expression in the less-sensitive group (2.21) than in the sensitive group (1.04).
+FBN2 showed higher mean expression in the sensitive group than in the less-sensitive group, whereas CFI showed the opposite pattern.
 
-The Spearman correlation with LN_IC50 was negative for FBN2 and positive for CFI. Both correlations remained significant after BH adjustment among the 10 genes tested. However, these findings are exploratory and are based on only 34 cell lines; therefore, they should not be considered validated biomarkers.
+The negative correlation for FBN2 and positive correlation for CFI were consistent with the group-level expression differences. Both correlations remained significant after BH adjustment among the 10 genes tested.
+
+However, these findings are exploratory and are based on only 34 cell lines. They do not establish causation or validate either gene as a biomarker of Docetaxel response.
 
 ## Tools & Technologies
 
@@ -93,11 +167,17 @@ The Spearman correlation with LN_IC50 was negative for FBN2 and positive for CFI
 
 ## Limitations
 
-The analysis currently includes only 34 ovarian cancer cell lines, which limits the amount of data available for machine learning. The selected genes are preliminary findings and need further investigation.
+- The analysis includes only 34 ovarian cancer cell lines, limiting the available sample size for machine learning.
+- Neither machine-learning model outperformed the baseline.
+- Lasso-selected genes were examined from an individual cross-validation fold and may not be consistently selected across folds.
+- Gene-expression associations were investigated using the same small dataset used for feature selection, so selection bias is possible.
+- The observed correlations do not establish causal relationships or confirm drug-response biomarkers.
 
 ## Future Work
 
-- Study the biological functions of the selected genes.
-- Check whether the same genes are selected across different cross-validation folds.
-- Explore other feature-selection methods.
-- Investigate whether additional datasets can improve the analysis.
+- Investigate the biological functions of the selected genes.
+- Check gene-selection consistency across different cross-validation folds.
+- Explore additional feature-selection methods.
+- Investigate independent datasets for validation.
+- Explore whether additional samples and molecular features improve model performance.
+- Organize the analysis into reproducible R scripts.
